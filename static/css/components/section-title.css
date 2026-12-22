@@ -1,0 +1,28 @@
+.section-title {
+  --heading-sprig: url('../../assets/textures/title-sprig.png');
+  --heading-sprig-width: clamp(21px, 3vw, 36px);
+  display: inline-grid;
+  grid-template-columns: var(--heading-sprig-width) minmax(0, auto) var(--heading-sprig-width);
+  align-items: center;
+  gap: clamp(.35rem, 1vw, .75rem);
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.section-title::before, .section-title::after {
+  width: 100%;
+  aspect-ratio: 30 / 14;
+  content: '';
+  background: var(--heading-sprig) center / contain no-repeat;
+  image-rendering: pixelated;
+  opacity: .78;
+}
+
+.section-title::after {
+  transform: scaleX(-1);
+}
+
+.section-heading.centered .section-title {
+  justify-self: center;
+}

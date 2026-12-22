@@ -1,0 +1,56 @@
+.workspace { margin-bottom: clamp(35px,8vw,95px); }
+.workspace-grid { display: grid; grid-template-columns: minmax(160px,215px) minmax(0,1fr); gap: 1.15rem; align-items: start; }
+.workspace-nav { position: sticky; top: 90px; display: grid; padding: .55rem; }
+.workspace-nav a { padding: .5rem .7rem; border-inline-start: 2px solid transparent; }
+.workspace-nav a:hover, .workspace-nav a:focus-visible { background: #202b2a; border-inline-start-color: var(--amber); }
+.workspace-content { display: grid; gap: .9rem; }
+.workspace-content h2, .workspace-pair h2 { font-size: 1.45rem; margin-block-end: .75rem; }
+.workspace-content .actions + .empty { margin-top: .75rem; }
+.dashboard-overview { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+.dashboard-overview div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .3rem .6rem; padding: .6rem; background: #172120; }
+.dashboard-overview strong { font-size: 1.4rem; }
+.dashboard-overview span { grid-column: 1/-1; color: var(--muted); font-size: .82rem; }
+.dashboard-overview i { color: var(--amber); }
+.dashboard-list { display: grid; list-style: none; padding: 0; margin: .75rem 0 0; }
+.dashboard-list li, .data-list article { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; border-block-start: 1px solid var(--line); padding-block: .7rem; overflow-wrap: anywhere; }
+.search-fields { display: grid; grid-template-columns: minmax(0,2fr) minmax(150px,1fr) auto; align-items: end; gap: .75rem; }
+.listing { margin-block-start: 2rem; }
+.pagination { justify-content: center; margin-block: 1.2rem; }
+.checkout { max-width: 1030px; margin-bottom: 5rem; }
+.checkout .split { min-height: 270px; }
+.account-shell { max-width: 930px; }
+.account-shell h1 { font-size: clamp(2rem,4vw,3rem); }
+.account-shell .split-copy { justify-items: stretch; }
+.account-shell .account-art img { max-height: none; height: 100%; }
+.account-links { margin-block-start: .7rem; }
+.editor-shell { max-width: 920px; }
+.editor-row { padding: .75rem; background: #141d1e; border: 1px solid var(--line); }
+.editor-row > .button { justify-self: start; }
+.sort-list { padding: 0; list-style: none; margin: 0; }
+.sort-list li { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: .4rem; }
+.editor-actions { position: sticky; bottom: 0; z-index: 3; }
+.editor-actions .feedback:empty { min-height: 0; }
+.check-list { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.inline-label { display: inline-flex; align-items: center; gap: .4rem; }
+#editor-media-preview :is(video,img), #farewell-file-preview video { max-height: 270px; object-fit: contain; }
+.workspace-pair { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; align-items: start; }
+.inventory { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .55rem; }
+.inventory-slot { display: grid; place-items: center; align-content: center; gap: .35rem; min-width: 0; min-height: 95px; background: #141c1c; border: 1px solid #52594b; text-align: center; font-size: .79rem; padding: .35rem; overflow-wrap: anywhere; transition: background .2s, translate .2s, box-shadow .2s; }
+.inventory-slot:is(:hover,[aria-pressed=true]):not(.blank-slot) { background: #362925; border-color: var(--amber); box-shadow: inset 0 0 15px #e9ae6827; translate: 0 -2px; }
+.empty-slot, .blank-slot { border-style: dashed; }
+.blank-slot { opacity: .42; }
+.notice { padding: .6rem .75rem; background: #252b24; display: flex; align-items: center; gap: .55rem; border-inline-start: 2px solid var(--olive); }
+.notice i, .notice strong { color: var(--amber); }
+.message-text { white-space: pre-wrap; overflow-wrap: anywhere; padding-block: .7rem; }
+@media (max-width: 760px) {
+  .workspace-grid, .workspace-pair { grid-template-columns: minmax(0,1fr); }
+  .workspace-nav { position: static; display: flex; flex-wrap: wrap; }
+  .workspace-nav a { padding: .4rem; font-size: .86rem; }
+}
+@media (max-width: 530px) {
+  .search-fields { grid-template-columns: minmax(0,1fr) auto; }
+  .search-fields label:first-child { grid-column: 1/-1; }
+  .inventory { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .account-art img { max-height: 215px !important; }
+}
+

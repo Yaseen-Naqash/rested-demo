@@ -1,0 +1,146 @@
+.footer-guide-link, .guide-skip {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+.footer-guide-link:hover, .guide-skip:hover { color: var(--amber); text-decoration: underline; }
+
+.dialog.welcome-guide {
+  width: min(94vw, 880px);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid #8e6e4a;
+  border-radius: 12px;
+  background: var(--stone-grain), linear-gradient(130deg,#232723,#171d1d 68%);
+  scrollbar-color: #785d40 #171d1d;
+}
+.welcome-guide[open] {
+  display: grid;
+  grid-template: 'content scene' / minmax(0, 1fr) minmax(220px, .7fr);
+}
+.guide-close {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: .65rem;
+  inset-inline-end: .65rem;
+}
+.guide-scene {
+  grid-area: scene;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 355px;
+  border-inline-start: 1px solid #7d654741;
+  background: linear-gradient(0deg,#10141620 42%,#0d131648),
+    url('../../assets/backgrounds/woodland-path.webp') 30% center / cover;
+}
+.guide-scene::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 49% 56%, #bc743c27, #0b15142e 54%, #0c1316b0);
+}
+.guide-lantern-glow {
+  position: absolute;
+  z-index: -1;
+  width: 85%;
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse, #df92494d, transparent 63%);
+}
+.welcome-guide .guide-scene img {
+  width: auto;
+  max-width: 90%;
+  height: clamp(255px, 42vh, 354px);
+  max-height: 62dvh;
+  margin: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 .75rem .45rem #0a110dd4);
+}
+.guide-content {
+  grid-area: content;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(18px, 3.6vw, 40px);
+}
+.guide-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .8rem;
+}
+.guide-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.guide-progress-marks { display: flex; gap: .26rem; }
+.guide-progress-marks b { width: 6px; height: 6px; border: 1px solid #837052; transform: rotate(45deg); }
+.guide-progress-marks b[data-visited] { background: var(--amber); border-color: var(--amber); }
+.guide-step { display: grid; justify-items: start; gap: .8rem; }
+.guide-step h2 { font-size: clamp(1.38rem, 3vw, 2.45rem); }
+.guide-step h2:focus { outline: none; }
+.guide-step p { color: #d3d5ca; font-size: .91rem; }
+.guide-step > p { font-size: 1rem; }
+.guide-options { display: grid; gap: .65rem; }
+.guide-options > div {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  border-inline-start: 2px solid #996347;
+  background: #d7a56c0c;
+  padding: .5rem .7rem;
+}
+.guide-options h3 { font-size: .98rem; }
+.guide-options h3 i, .guide-checklist i { color: var(--amber); }
+.guide-options a { margin-block-start: .15rem; }
+.guide-checklist {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-checklist li { display: flex; gap: .55rem; align-items: baseline; color: #d3d5ca; font-size: .91rem; }
+.guide-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding-block-start: .8rem;
+  border-block-start: 1px solid #72644d72;
+}
+.guide-skip {
+  min-height: 42px;
+  margin-inline-start: auto;
+  padding-inline: .35rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-step:not([hidden]) { animation: enter .28s both; }
+  .guide-scene img { animation: guide-idle 5s ease-in-out infinite alternate; }
+  .guide-lantern-glow { animation: guide-glow 3.5s ease-in-out infinite alternate; }
+}
+@keyframes guide-idle { to { translate: 0 -5px; } }
+@keyframes guide-glow { to { opacity: .63; } }
+
+@media (max-width: 680px) {
+  .welcome-guide[open] { grid-template: 'scene' 'content' / minmax(0,1fr); }
+  .guide-scene { min-height: 0; height: clamp(100px, 22dvh, 156px); border-inline-start: 0; border-block-end: 1px solid #7d654771; }
+  .welcome-guide .guide-scene img { position: absolute; top: 3%; width: auto; height: 152%; max-height: none; }
+  .guide-lantern-glow { width: 150px; }
+  .guide-step { gap: .65rem; }
+  .guide-content { gap: .8rem; }
+}

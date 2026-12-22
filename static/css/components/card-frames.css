@@ -1,0 +1,65 @@
+:root {
+  --card-radius: 12px;
+  --card-vine: url('../../assets/textures/card-vine.png');
+}
+
+.panel {
+  border-radius: var(--card-radius);
+}
+
+.feature-card, .garden-summary {
+  clip-path: none;
+}
+
+:where(.feature-card, .memorial-card, .steps > .panel, .split.panel, .capsule-workspace > .panel) {
+  --vine-size: clamp(54px, 6vw, 88px);
+  --vine-opacity: .88;
+  position: relative;
+}
+
+.feature-card {
+  --vine-size: 58px;
+  --vine-opacity: .72;
+}
+
+:is(.feature-card, .memorial-card, .steps > .panel, .split.panel, .capsule-workspace > .panel)::before,
+:is(.feature-card, .memorial-card, .steps > .panel, .split.panel, .capsule-workspace > .panel)::after {
+  position: absolute;
+  z-index: 2;
+  width: min(var(--vine-size), var(--vine-limit, 100px));
+  aspect-ratio: 1;
+  content: '';
+  pointer-events: none;
+  border-top-left-radius: var(--card-radius);
+  background: var(--card-vine) left top / contain no-repeat;
+  image-rendering: pixelated;
+  opacity: var(--vine-opacity);
+}
+
+:is(.feature-card, .memorial-card, .steps > .panel, .split.panel, .capsule-workspace > .panel)::before {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+:is(.feature-card, .memorial-card, .steps > .panel, .split.panel, .capsule-workspace > .panel)::after {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.feature-card:hover {
+  background-image: var(--stone-grain), linear-gradient(140deg, #2b3a38, #192222 75%);
+  border-color: #93616b;
+}
+
+@media (max-width: 480px) {
+  :is(.feature-card, .memorial-card, .steps > .panel, .split.panel, .capsule-workspace > .panel) {
+    --vine-limit: 50px;
+  }
+
+  .feature-cards .feature-card {
+    --vine-limit: 40px;
+    padding-inline: .8rem;
+  }
+}

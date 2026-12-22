@@ -1,0 +1,58 @@
+.page-landscape {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background-color: var(--midnight);
+}
+
+.page-landscape-view {
+  position: absolute;
+  inset: -22px 0;
+  background-position: center;
+  background-size: cover;
+  transform: translateY(var(--landscape-offset, 0px));
+}
+
+.path-view {
+  background-image: url('../../assets/backgrounds/woodland-path.webp');
+  background-position: 47% 54%;
+}
+
+.fountain-view, .grove-view {
+  opacity: 0;
+}
+
+.page-landscape::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    radial-gradient(ellipse at 50% 46%, #0c131692 7%, #0c131647 78%),
+    linear-gradient(180deg, #0d14165e, #0e151692);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fountain-view {
+    background-image: url('../../assets/backgrounds/garden.webp');
+    background-position: 55% 60%;
+    opacity: var(--fountain-opacity, 0);
+  }
+
+  .grove-view {
+    background-image: url('../../assets/illustrations/mountains.webp');
+    background-position: 50% 59%;
+    opacity: var(--grove-opacity, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-landscape-view { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .path-view { background-position: 45% 64%; }
+  .fountain-view { background-position: 52% 62%; }
+  .grove-view { background-position: 42% 72%; }
+}

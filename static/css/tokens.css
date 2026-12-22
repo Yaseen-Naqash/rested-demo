@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --midnight: #101517;
+  --charcoal: #1b2225;
+  --stone: #394347;
+  --burgundy: #812b3e;
+  --rose: #d87889;
+  --amber: #e9ae68;
+  --olive: #687849;
+  --ivory: #f0e5d3;
+  --muted: #aab5b4;
+  --line: #333d3e;
+  --ink: #0c1112;
+  --panel: #151c1e;
+  --heading-font: Rooyin, Vazirmatn, Tahoma, sans-serif;
+  --gutter: clamp(16px, 4.4vw, 72px);
+  --max-width: 1340px;
+  --cut: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px));
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('../assets/fonts/Vazirmatn.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rooyin;
+  src: url('../assets/fonts/RooyinFree-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

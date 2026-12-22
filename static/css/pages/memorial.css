@@ -1,0 +1,50 @@
+.feature-hero { position: relative; background: linear-gradient(270deg,#101517 25%,#101517de 45%,transparent),url('../../assets/backgrounds/moonlit-rested.webp') left 56% / cover; border-bottom: 1px solid var(--line); }
+.feature-hero .page-heading { min-height: 340px; align-content: center; }
+.feature-list { display: grid; gap: 1.25rem; }
+.feature-story:nth-child(even) img { order: 2; }
+.feature-story img { min-height: 240px; }
+.memorial-cover { position: relative; overflow: clip; background: linear-gradient(270deg,#111719 17%,#111719dc 42%,#11171917 78%), url('../../assets/backgrounds/moonlit-rested.webp') left 53% / cover; border-bottom: 1px solid var(--line); }
+.memorial-intro { position: relative; min-height: 350px; display: flex; align-items: center; gap: clamp(14px,3vw,42px); padding-block: 35px; }
+.portrait { flex: 0 0 clamp(135px,16vw,240px); border: 2px solid #a47757; background: #0e1416; box-shadow: 0 0 0 4px #242722, 0 0 26px #000b; clip-path: var(--cut); }
+.portrait img { width: 100%; aspect-ratio: 1/1.1; height: auto; object-position: center; }
+.memorial-name { display: grid; gap: .55rem; }
+.memorial-name h1 { font-size: clamp(2.2rem,4.7vw,4.6rem); }
+.memorial-name p { color: #ded8cc; }
+.memorial-name blockquote { color: var(--amber); border-inline-start: 2px solid var(--burgundy); padding-inline-start: .7rem; margin-block: .3rem .6rem; }
+.memorial-tabs { display: flex; overflow: auto; margin-block: 1.1rem; }
+.memorial-tabs a { display: flex; gap: .45rem; align-items: center; justify-content: center; white-space: nowrap; flex: 1; padding: .8rem 1rem; }
+.memorial-tabs a:hover { background: #3a232b; }
+.memorial-tabs i, .memorial-layout h2 i { color: var(--amber); }
+.memorial-layout { display: grid; grid-template-columns: minmax(0,1fr) clamp(215px,23vw,300px); gap: 1rem; padding-bottom: 3rem; }
+.memorial-sections, .memorial-sidebar { display: grid; align-content: start; gap: 1rem; min-width: 0; }
+.memorial-layout h2 { font-size: 1.23rem; margin-bottom: .85rem; }
+.memorial-layout .panel-pad { padding: clamp(14px,2.1vw,26px); }
+.biography { display: flex; position: relative; overflow: hidden; min-height: 170px; }
+.biography > div { z-index: 1; width: min(100%, 66ch); }
+.biography img { position: absolute; inset: 0 auto 0 0; width: 39%; height: 100%; opacity: .31; mask-image: linear-gradient(90deg,black,transparent); }
+.facts { margin-block: 0 .75rem; }
+.facts div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-block: .35rem; }
+.facts dd { margin: 0; }
+.people-list { display: flex; flex-wrap: wrap; gap: .6rem; }
+.people-list span { padding: .2rem .55rem; background: #242f30; font-size: .85rem; }
+.tribute-totals { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: .65rem; }
+.tribute-totals span { display: flex; align-items: center; gap: .24rem; }
+.tribute-totals .pixel-icon { width: 23px; height: 23px; }
+.tribute-message { padding: .8rem 0; border-top: 1px solid var(--line); }
+.tribute-message header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; margin-block-end: .2rem; }
+.tribute-message h3 { color: var(--ivory); overflow-wrap: anywhere; }
+.tribute-message small { color: #d3ac83; font-size: .79rem; overflow-wrap: anywhere; }
+.tribute-message p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#tributes-list { margin-bottom: .7rem; }
+.celebration { display: grid; justify-items: center; gap: .8rem; padding-block: 1rem; }
+.celebration .pixel-icon { width: 75px; height: 75px; }
+.dialog video { max-height: 58dvh; }
+audio { max-width: 100%; }
+@media (max-width: 750px) {
+  .feature-story:nth-child(even) img { order: 0; }
+  .memorial-layout { grid-template-columns: minmax(0,1fr); }
+  .memorial-sidebar { grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); }
+  .memorial-intro { align-items: start; }
+}
+@media (max-width: 480px) { .memorial-intro { flex-direction: column; } .portrait { flex-basis: auto; width: 113px; } .biography > div { width: 100%; } }
+

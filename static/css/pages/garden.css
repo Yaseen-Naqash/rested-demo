@@ -1,0 +1,44 @@
+.garden-page { width: min(1510px,calc(100% - var(--gutter) * 1.15)); }
+.garden-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem; margin-block: 1.5rem 1rem; }
+.garden-heading h1 { font-size: clamp(1.8rem,3vw,2.7rem); margin-block-start: .2rem; }
+.garden-layout { display: grid; grid-template-columns: minmax(0,1fr) clamp(225px,23vw,324px); gap: 1rem; }
+.garden-main, .garden-aside { min-width: 0; }
+.garden-aside { display: grid; gap: 1rem; align-content: start; }
+.garden-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(125px,25%); gap: .5rem; }
+.garden-toolbar + .feedback:empty { min-height: 0; margin-bottom: .65rem; }
+.map-frame { position: relative; overflow: hidden; min-height: 390px; height: clamp(440px,65vh,735px); background: #16201c; border-color: #526055; }
+#garden-canvas { width: 100%; height: 100%; touch-action: none; cursor: grab; image-rendering: pixelated; }
+#garden-canvas.dragging { cursor: grabbing; }
+#garden-canvas:focus-visible { outline-offset: -3px; }
+.map-tools, .map-position, .map-label { position: absolute; }
+.map-tools { left: 12px; top: 12px; display: grid; gap: 4px; }
+.map-tools .button { background: #161e20ed; }
+.map-position, .map-label { background: #101719ed; border: 1px solid #49564f; padding: .3rem .6rem; color: var(--ivory); font-size: .79rem; }
+.map-position { bottom: 12px; left: 12px; display: flex; gap: .7rem; }
+.map-label { right: 12px; top: 12px; pointer-events: none; display: flex; align-items: center; gap: .45rem; }
+#map-coordinate, #region-label { color: var(--amber); }
+.map-hint { font-size: .82rem; padding-block-start: .55rem; }
+.plot-panel img { width: 100%; height: clamp(110px,16vw,188px); object-position: 35% 64%; }
+.plot-copy { padding: 1rem; display: grid; gap: .65rem; }
+.plot-copy h2, .map-legend h2 { font-size: 1.22rem; }
+.plot-copy dl { margin: 0; }
+.plot-copy dl div { display: flex; gap: 1rem; justify-content: space-between; border-top: 1px solid var(--line); padding-block: .22rem; }
+.plot-copy dd { margin: 0; }
+.map-legend ul { list-style: none; padding: 0; margin-bottom: 0; display: grid; gap: .4rem; }
+.map-legend li { display: flex; gap: .55rem; align-items: center; }
+.map-legend li::before, .status-dot::before { content: ''; width: 13px; height: 13px; border: 1px solid var(--status,#60756a); background: color-mix(in srgb,var(--status,#60756a) 25%,#131719); }
+[data-status=available] { --status: #e9ae68; }
+[data-status=reserved] { --status: #a7adbd; }
+[data-status=owned] { --status: #d87889; }
+[data-status=published] { --status: #adca74; }
+[data-status=inactive] { --status: #687275; }
+.status-dot { display: inline-flex; gap: .45rem; align-items: center; }
+.plot-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: .6rem; padding: .8rem; }
+@media (max-width: 800px) {
+  .garden-layout { grid-template-columns: 1fr; }
+  .garden-aside { grid-template-columns: 1fr 1fr; }
+  .plot-panel img { max-height: 140px; }
+  .map-frame { height: clamp(390px,58dvh,580px); }
+}
+@media (max-width: 510px) { .garden-aside { grid-template-columns: 1fr; } .garden-toolbar { grid-template-columns: minmax(0,1fr) auto minmax(100px,32%); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

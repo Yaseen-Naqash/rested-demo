@@ -1,0 +1,20 @@
+.capsule-hero {
+  background: linear-gradient(270deg,var(--midnight) 19%,#101517e8 43%,#10151724),url('../../assets/backgrounds/garden.webp') left 51% / cover;
+  border-bottom: 1px solid var(--line);
+}
+.capsule-hero .page-heading { min-height: 325px; align-content: center; gap: .8rem; }
+.capsule-workspace { margin-top: clamp(24px,4vw,55px); }
+#capsule-demo { margin-bottom: 1rem; }
+#capsule-form .field-row { align-items: start; }
+#capsule-form small { color: var(--muted); font-weight: 400; }
+#capsule-form small#recipient-help { margin-top: -.7rem; }
+#capsule-form input[type=file], .capsule-media > * { max-width: 100%; }
+.capsule-media video { max-height: 40dvh; }
+.capsule-recipients { margin-block: 0; overflow-wrap: anywhere; }
+.capsule-status { color: var(--amber); font-size: .86rem; }
+.capsule-entry { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .capsule-hero .page-heading { min-height: 280px; }
+  .capsule-hero { background-position: left center; }
+}
+

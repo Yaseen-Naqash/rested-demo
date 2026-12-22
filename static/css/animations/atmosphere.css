@@ -1,0 +1,65 @@
+.hero-fog {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 64%;
+  opacity: .25;
+  background: radial-gradient(ellipse at 18% 72%,#93a9a23a,transparent 35%),
+    radial-gradient(ellipse at 42% 60%,#728b8b31,transparent 44%);
+}
+body:is([data-page=landing], [data-page=memorial]) { position: relative; }
+.falling-leaves {
+  position: absolute;
+  inset: var(--leaf-top,0px) 0 0;
+  z-index: 4;
+  overflow: clip;
+  pointer-events: none;
+}
+.falling-leaves span { position: absolute; top: -32px; left: var(--lane); width: var(--size); }
+.falling-leaves b {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.16;
+  background: linear-gradient(115deg,#c75860 0 27%,#9c343e 27% 48%,#e18368 48% 53%,#812b38 53% 77%,#501b2a 77%);
+  clip-path: polygon(0 11%,19% 15%,18% 1%,32% 5%,48% 29%,69% 12%,91% 19%,82% 37%,100% 44%,87% 68%,62% 71%,60% 83%,75% 96%,63% 100%,49% 84%,31% 89%,18% 74%,25% 62%,1% 51%,7% 33%,18% 34%);
+  filter: hue-rotate(var(--hue));
+}
+.hero-embers { position: absolute; inset: 0; pointer-events: none; }
+.hero-embers b {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  background: #ffd28b;
+  box-shadow: 0 0 8px 2px #f7a25677;
+  opacity: .25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fog { animation: fog 18s ease-in-out infinite alternate; }
+  .hero-embers b { animation: ember var(--speed) var(--delay) linear infinite; }
+  .falling-leaves span { animation: leaf-fall var(--duration) var(--phase) linear infinite; }
+  .falling-leaves b { animation: leaf-sway var(--sway) var(--phase) ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .falling-leaves, .hero-embers { display: none; }
+}
+@keyframes fog { to { transform: translateX(7%); opacity: .57; } }
+@keyframes leaf-fall {
+  0% { opacity: 0; transform: translate3d(0,0,0); }
+  1.5%, 98% { opacity: .87; }
+  100% { opacity: 0; transform: translate3d(0,var(--fall-distance),0); }
+}
+@keyframes leaf-sway {
+  from { transform: translateX(-8px) rotate(-35deg) scaleX(.8); }
+  57% { transform: translateX(var(--wind)) rotate(43deg) scaleX(1); }
+  to { transform: translateX(15px) rotate(98deg) scaleX(.53); }
+}
+@keyframes ember {
+  0% { opacity: 0; transform: translate3d(0,20px,0); }
+  23% { opacity: .83; }
+  79% { opacity: .42; }
+  100% { opacity: 0; transform: translate3d(var(--drift),-92px,0); }
+}
+

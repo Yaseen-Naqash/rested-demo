@@ -1,0 +1,188 @@
+.collection-shelf { min-width: 0; }
+.memorial-layout .collection-shelf h2 {
+  margin-block-end: 1rem;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+}
+.shelf-cabinet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.5rem, 1vw, .9rem);
+  padding: clamp(.5rem, 1.3vw, .95rem);
+  border: 1px solid #9a6d48;
+  border-radius: 9px;
+  background: var(--stone-grain), repeating-linear-gradient(2deg, #623d2a 0 3px, #6c432b 3px 4px, #543323 4px 8px);
+  box-shadow: inset 0 0 0 3px #312012, 0 5px 12px #100b08b0;
+}
+.shelf-category {
+  position: relative;
+  display: grid;
+  grid-template-rows: 108px auto;
+  min-width: 0;
+  gap: .55rem;
+  padding: .6rem clamp(.35rem, 1.1vw, .8rem) 1.05rem;
+  border: 1px solid #422519;
+  background: radial-gradient(ellipse at 50% 80%, #503324, #2d211b 74%, #221916);
+  box-shadow: inset 0 4px 12px #170f0cd4;
+}
+.shelf-category::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 10px;
+  background: linear-gradient(#b48962 0 2px, #87583a 2px 6px, #613923 6px 9px, #442717 9px);
+  box-shadow: 0 -3px 9px #bd875323;
+}
+.shelf-category:hover, .shelf-category:focus-visible {
+  border-color: #ba8c58;
+  background: radial-gradient(ellipse at 50% 63%, #674330, #2e201b 80%);
+}
+.shelf-display { display: grid; place-items: center; }
+.shelf-panel-label {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  justify-items: start;
+  align-items: center;
+  gap: .2rem .35rem;
+  padding: .42rem .5rem;
+  background: linear-gradient(125deg,#603d2b,#39281f);
+  border: 1px solid #825e43;
+  box-shadow: inset 0 0 0 2px #3c2a22;
+  text-align: start;
+  line-height: 1.4;
+}
+.shelf-panel-label strong { color: #f5dfbd; font-size: clamp(1.02rem,2.1vw,1.35rem); }
+.shelf-panel-label small { grid-row: 2; color: #d9b48e; font-size: .75rem; }
+.shelf-panel-label i { grid-row: 1 / 3; grid-column: 2; color: #e8ad73; font-size: .85rem; }
+.shelf-cover {
+  --cover-face: #594032;
+  --cover-edge: #ac8058;
+  display: grid;
+  grid-template-rows: 1fr;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 58px;
+  height: 76px;
+  background: linear-gradient(90deg, #211812 0 6%, var(--cover-edge) 6% 10%, var(--cover-face) 10% 94%, #221914 94%);
+  box-shadow: 2px 2px 0 #1c130e, 3px 4px 0 #1b120d;
+}
+.shelf-cover > span {
+  display: grid;
+  place-items: center;
+  width: 80%;
+  height: 68%;
+  border: 1px solid #ecd4a66e;
+  background: #1d171a49;
+}
+.shelf-cover .pixel-icon { width: 36px; height: 36px; }
+.shelf-cover[data-kind="book"] {
+  --cover-face: #743b39;
+  --cover-edge: #bc8261;
+  border-block: 2px solid #a47754;
+  border-inline-end: 4px solid #d2ac7a;
+}
+.shelf-cover[data-kind="game"] {
+  width: 70px;
+  height: 56px;
+  padding-block-end: 5px;
+  border: 4px solid #282934;
+  border-block-start-color: #827984;
+  border-block-end-color: #41404b;
+  background: #52515f;
+  clip-path: polygon(0 10%, 8% 10%, 8% 0, 92% 0, 92% 10%, 100% 10%, 100% 100%, 0 100%);
+}
+.shelf-cover[data-kind="game"] > span { width: 90%; height: 91%; background: #6a3d45; }
+.shelf-cover[data-kind="video"] {
+  --cover-face: #6b515e;
+  --cover-edge: #b38787;
+  height: 80px;
+  border-block: 3px solid #302632;
+}
+.shelf-cover[data-kind="audio"] {
+  --cover-face: #983f4d;
+  --cover-edge: #cc846c;
+  width: 60px;
+  height: 62px;
+  margin-inline-start: 10px;
+  transform: translateX(5px);
+}
+.shelf-cover[data-kind="audio"]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: -14px;
+  top: 3px;
+  width: 54px;
+  aspect-ratio: 1;
+  border: 1px solid #857063;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #282328 0 3px, #363039 3px 4px);
+}
+.shelf-cover[data-kind="audio"] > span { position: relative; background: #39262d; }
+
+.dialog.collection-dialog {
+  width: min(94vw, 800px);
+  max-height: 84dvh;
+  border-color: #92704e;
+  background: var(--stone-grain), linear-gradient(130deg,#342821,#1c1c19 72%);
+}
+.collection-dialog .dialog-heading { padding-block-end: .75rem; border-block-end: 1px solid #70553c; }
+.collection-dialog .dialog-heading h2 { color: #f3d9b1; font-size: clamp(1.25rem,3vw,1.85rem); }
+.collection-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 190px),1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.collection-works:has(.collection-work:only-child) { max-width: 290px; margin-inline: auto; }
+.collection-work:only-child { grid-column: 1 / -1; }
+.collection-work {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #826045;
+  border-radius: 5px;
+  background: #2e241e;
+}
+.collection-work-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #65442d, #211b19 77%);
+}
+.collection-dialog .collection-work-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.collection-work h3 {
+  padding: .52rem;
+  border-block-start: 1px solid #755439;
+  color: #f1dfca;
+  font-size: .91rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.collection-item-editor { padding-block-start: .55rem; border-block-start: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-category .shelf-cover, .shelf-cover[data-kind="audio"]::before { transition: translate .22s steps(5,end), rotate .22s steps(5,end); }
+  .shelf-category:is(:hover, :focus-visible) .shelf-cover { translate: 0 -5px; }
+  .shelf-category:is(:hover, :focus-visible) .shelf-cover[data-kind="book"] { rotate: -7deg; }
+  .shelf-category:is(:hover, :focus-visible) .shelf-cover[data-kind="audio"]::before { translate: 7px 0; rotate: 14deg; }
+  .shelf-category:is(:hover, :focus-visible) .shelf-cover[data-kind="video"] .pixel-icon { animation: shelf-film .8s steps(3) infinite alternate; }
+}
+@keyframes shelf-film { from { opacity: .7; } to { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .shelf-cabinet, .collection-works { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shelf-category { grid-template-rows: 86px auto; }
+}
