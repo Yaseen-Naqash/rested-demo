@@ -1,4 +1,4 @@
-import { $, $$, bindForm, fa, html, notify, params, route } from '../core/ui.js';
+import { $, $$, bindForm, esc, fa, html, notify, params, route } from '../core/ui.js';
 import { api } from '../services/api-client.js';
 import { offer } from '../components/tributes.js';
 import { startGarden } from '../garden/engine.js';
